@@ -1,0 +1,45 @@
+# Script for applying rebar to reinforced masonry
+
+execif(isWall==0,-1.0)
+clearRebar()
+# bar border distance
+c=0.125
+# bar spacing
+ib=0.5
+# bars material ID
+matB=3
+
+# rebar diameter in mm
+bd=16
+RebArea=pi*bd^2/4
+RebArea=unitconv(mm^2,model_L^2,RebArea)
+
+# stirrups diameter in mm
+sd=6
+stirrArea=pi*sd^2/4
+stirrArea=unitconv(mm^2,model_L^2,stirrArea)
+# vertical spacing for stirrups
+stirrSpac=0.38
+
+# cycle for bars
+nBars=floor((h-2*c)/ib)+1
+i=1
+ydim=ib
+execwhile(i<=nBars,2.1)
+
+$$2.1
+    # X coord., Y coord., bar area, design material ID, Linit [0,1), Lend (0,1]
+    rpos=if(i==nBars,h-c,c+ydim*(i-1))
+    # bar in central axis
+    res=addRebarL(t/2,rpos,RebArea,matB,0,1)
+    exitdo=if(res==-1,1,0)
+    # shear reinforcements
+    # legs in Y, legs in Z, bar area, spacing, design material ID = 2, Linit [0,1), Lend (0,1]
+    res=addStirrups(2, 2, stirrArea, stirrSpac, matB, 0,1)
+    exitdo=if(res==-1,1,0)
+    i=i+1
+$!
+
+$$-1.0
+    Halt()
+$!

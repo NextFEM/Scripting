@@ -1,6 +1,6 @@
 # script for NextFEM Designer - v.1.4 and above
 # dimensioning of rebar in a beam part of a rigid diaphragm
-clearRebar
+clearRebar()
 # long. rebar strength fydl
 fydl=unitconv(MPa,model_S,391.3)
 # stirrup strength
